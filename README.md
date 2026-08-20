@@ -15,7 +15,7 @@ Here are some ideas to get you started:
 - ⚡ Fun fact: ...
 -->
 
-Tengo 20 años y soy estudiante de séptimo semestre de Ingeniería de sistemas en la Universidad de Los Andes.
+Tengo 20 años y soy estudiante de último año de Ingeniería de sistemas en la Universidad de Los Andes.
 
 
 ### ⚙️ &nbsp;GitHub Analytics
