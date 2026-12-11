@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 6 * * *" # una vez al día
   workflow_dispatch: # permite ejecutarlo a mano desde la pestaña Actions
+  push:
+    branches: [main]
+    paths-ignore: [profile-summary-card-output/**]
 
 permissions:
   contents: write

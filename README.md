@@ -124,9 +124,7 @@ miguel@uniandes:~$ cat proyecto_actual.txt
 
 <p align="center">
   <a href="https://github.com/Miguelv26"><img src="https://img.shields.io/badge/GitHub-Miguelv26-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <!-- Cambia TU-USUARIO por tu perfil de LinkedIn y quita los comentarios:
-  <a href="https://www.linkedin.com/in/TU-USUARIO/"><img src="https://img.shields.io/badge/LinkedIn-Miguel%20Velandia-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  -->
+  <a href="https://www.linkedin.com/in/miguel-angel-velandia-barreto/"><img src="https://img.shields.io/badge/LinkedIn-Miguel%20Velandia-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 </p>
 
 <p align="center">
