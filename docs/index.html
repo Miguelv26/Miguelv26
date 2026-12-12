@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miguel Velandia · Ciberseguridad</title>
+<meta name="description" content="Estudiante de Ingeniería de Sistemas en la Universidad de los Andes, enfocado en ciberseguridad. Creador de PensuMovil.">
+<meta name="theme-color" content="#0D1117">
+<meta property="og:title" content="Miguel Velandia">
+<meta property="og:description" content="Ingeniería de Sistemas y ciberseguridad. Creador de PensuMovil.">
+<meta property="og:image" content="assets/pensumovil.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --raised: #1C2330;
+    --line: #30363D;
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --green: #00FF9C;
+
+    --sec: #00FF9C;   /* ciberseguridad */
+    --net: #58A6FF;   /* redes */
+    --dev: #E3B341;   /* desarrollo */
+    --edu: #BC8CFF;   /* formación */
+
+    --mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Fira Sans", system-ui, sans-serif;
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--green); color: var(--bg); }
+  a { color: var(--green); text-underline-offset: 3px; }
+  code { font-family: var(--mono); font-size: .9em; color: var(--green); }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Barra superior */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; gap: 16px; }
+  .top .me { font-family: var(--mono); font-weight: 500; font-size: .95rem; text-decoration: none; color: var(--text); }
+  .top .me b { color: var(--green); font-weight: 500; }
+  .top nav { display: flex; gap: 22px; align-items: center; font-size: .95rem; }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--text); }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .lang button { font: 500 .82rem var(--mono); border: 0; background: none; color: var(--muted); padding: 4px 10px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--green); color: var(--bg); }
+
+  /* Portada */
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; padding: 64px 0 24px; }
+  .hero h1 { font-weight: 800; letter-spacing: -0.03em; font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: .98; margin: 0 0 14px; }
+  .hero .role { font-family: var(--mono); color: var(--green); font-size: 1.02rem; margin: 0 0 22px; }
+  .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 46ch; margin: 0 0 26px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; text-decoration: none; font-weight: 500; font-size: .95rem;
+    padding: 9px 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--green); color: var(--bg); border-color: var(--green); font-weight: 700; }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  .term { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px -30px rgba(0, 255, 156, .35); }
+  .term .bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); display: inline-block; }
+  .term .bar span { margin-left: 8px; font: .8rem var(--mono); color: var(--muted); }
+  .term pre { margin: 0; padding: 18px 20px 22px; font: .93rem/1.7 var(--mono); white-space: pre-wrap; min-height: 19.5em; }
+  .term .p { color: var(--green); }
+  .term .c { color: var(--text); }
+  .term .o { color: #C9D1D9; }
+  .term a { color: var(--net); }
+  .caret { display: inline-block; width: .6em; height: 1.1em; background: var(--green); vertical-align: -0.2em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Secciones */
+  section { padding: 80px 0 8px; }
+  h2 { font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.1; margin: 0 0 14px; }
+  h2 .hash { font-family: var(--mono); font-weight: 500; color: var(--green); margin-right: .35em; }
+  .intro { color: var(--muted); max-width: var(--measure); margin: 0 0 28px; font-size: 1.08rem; }
+  .intro strong { color: var(--text); }
+
+  /* Recorrido: git log */
+  .gitlog { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 0 10px; font-family: var(--mono); }
+  .gitlog .cmdline { padding: 0 22px 12px; font-size: .93rem; min-height: 1.7em; }
+  .gitlog .cmdline .p { color: var(--green); }
+  .commits { list-style: none; margin: 0; padding: 0; }
+  .commit { --c: var(--text); position: relative; padding-left: 60px; }
+  .commit::before { content: ""; position: absolute; left: 31px; top: 0; bottom: 0; width: 2px; background: var(--line); transform-origin: top; }
+  .commits li:first-child .commit::before { top: 18px; }
+  .commits li:last-child .commit::before { height: 18px; bottom: auto; }
+  .commit .dot { position: absolute; left: 25px; top: 12px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--c); background: var(--c); box-shadow: 0 0 0 4px var(--surface); }
+  .commit[data-state="now"] .dot { background: var(--surface); }
+  .commit[data-state="now"] .dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; animation: ping 2.2s ease-out infinite; }
+  .commit[data-state="next"] .dot { background: transparent; border-style: dashed; }
+  .commit summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 22px 8px 0; font-size: .93rem; border-radius: 6px; }
+  .commit summary::-webkit-details-marker { display: none; }
+  .commit summary:hover { background: var(--raised); }
+  .commit .date { color: #E3B341; min-width: 7.5ch; }
+  .commit .refs { color: var(--net); }
+  .commit .refs b { color: var(--green); font-weight: 500; }
+  .commit .type { color: var(--c); }
+  .commit .msg { color: var(--text); font-family: var(--sans); font-size: 1rem; }
+  .commit .more { margin-left: auto; color: var(--muted); transition: transform .2s ease; }
+  .commit[open] .more { transform: rotate(90deg); }
+  .commit .body { font-family: var(--sans); color: var(--muted); padding: 0 22px 12px 0; max-width: 72ch; }
+  .commit .body p { margin: 0; }
+  .commit .body .meta { color: #C9D1D9; margin-bottom: 4px; }
+  .commit[data-state="next"] .msg { color: var(--muted); }
+  .sec { --c: var(--sec); } .net { --c: var(--net); } .dev { --c: var(--dev); } .edu { --c: var(--edu); }
+  @keyframes ping { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+
+  /* Animaciones */
+  .anim .gitlog .commit { opacity: 0; transform: translateX(-10px); }
+  .anim .gitlog .commit::before { transform: scaleY(0); }
+  .anim .gitlog.run .commit { animation: print .4s ease forwards; animation-delay: calc(var(--i) * 140ms + 200ms); }
+  .anim .gitlog.run .commit::before { animation: grow .4s ease forwards; animation-delay: calc(var(--i) * 140ms + 200ms); }
+  @keyframes print { to { opacity: 1; transform: none; } }
+  @keyframes grow { to { transform: scaleY(1); } }
+
+  .anim .labs li { position: relative; opacity: 0; }
+  .anim .labs.run li { animation: print .35s ease forwards; animation-delay: calc(var(--i) * 160ms); }
+  .labs li::after { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .anim .labs.run li::after { animation: scan .7s ease-out forwards; animation-delay: calc(var(--i) * 160ms); }
+  @keyframes scan { 0% { width: 0; opacity: 1; } 80% { width: 100%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
+
+  .anim .chips.stagger li { opacity: 0; transform: translateY(6px); }
+  .anim .chips.stagger.run li { animation: print .3s ease forwards; animation-delay: calc(var(--i) * 45ms); }
+
+  .anim .shot { position: relative; }
+  .shot .sweep { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 0%, rgba(0,255,156,.18) 48%, rgba(0,255,156,.6) 50%, transparent 52%); background-size: 100% 220%; background-position: 0 -120%; opacity: 0; }
+  .anim .shot.run .sweep { animation: sweep 1.3s ease-in-out .15s 1; }
+  @keyframes sweep { 0% { opacity: 1; background-position: 0 -120%; } 100% { opacity: 1; background-position: 0 120%; } }
+
+  h2 .typed-caret { display: inline-block; width: .45em; height: .9em; margin-left: .08em; background: var(--green); vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
+
+  #net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .85; -webkit-mask-image: radial-gradient(ellipse at 70% 45%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at 70% 45%, #000 30%, transparent 75%); }
+  .hero-wrap { position: relative; }
+  .hero { position: relative; z-index: 1; }
+  .btn { transition: box-shadow .2s ease, border-color .2s ease; }
+  .btn.primary:hover { box-shadow: 0 0 0 4px rgba(0,255,156,.18), 0 0 24px rgba(0,255,156,.35); }
+
+  /* PensuMovil */
+  .feature { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: start; }
+  .shot { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { font-size: .88rem; color: var(--muted); padding: 10px 14px; border-top: 1px solid var(--line); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--green); margin: 0 0 22px; }
+  .facts div { padding: 12px 0 0; }
+  .facts b { display: block; font: 600 2rem/1 var(--mono); color: var(--green); }
+  .facts span { font-size: .9rem; color: var(--muted); }
+  .points { margin: 0 0 20px; padding-left: 1.1em; }
+  .points li { margin-bottom: 8px; }
+  .points li::marker { color: var(--green); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0; list-style: none; }
+  .chips li { font: 500 .82rem var(--mono); padding: 3px 9px; border-radius: 4px; background: var(--raised); border: 1px solid var(--line); color: #C9D1D9; }
+
+  /* Ciberseguridad */
+  .labs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+  .labs li { padding: 16px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 64px 1fr; gap: 14px; }
+  .labs .n { font: 500 .9rem var(--mono); color: var(--green); padding-top: 2px; }
+  .labs h3 { font-size: 1.05rem; margin: 0 0 4px; }
+  .labs p { margin: 0; color: var(--muted); font-size: .98rem; }
+  .kit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; }
+  .kit h3 { font: 600 .95rem var(--mono); margin: 0 0 10px; }
+  .kit p { margin: 0 0 10px; color: var(--muted); }
+
+  /* Actividad */
+  .snake { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 18px; }
+  .snake img { display: block; width: 100%; height: auto; }
+
+  /* Experiencia */
+  .job { display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .job .when { color: var(--muted); font: 500 .92rem var(--mono); padding-top: 3px; }
+  .job h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .job ul { margin: 0; padding-left: 1.1em; max-width: var(--measure); color: #C9D1D9; }
+
+  footer { margin-top: 96px; border-top: 1px solid var(--line); padding: 64px 0 40px; background: linear-gradient(180deg, rgba(0,255,156,.06), transparent 70%); }
+  footer p { color: var(--muted); max-width: 52ch; }
+  footer small { display: block; margin-top: 48px; color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+
+  @media (max-width: 900px) {
+    .hero, .feature, .labs, .kit { grid-template-columns: 1fr; }
+    .hero { padding-top: 28px; gap: 32px; }
+    .job { grid-template-columns: 1fr; gap: 4px; }
+    .top nav a { display: none; }
+    .term pre { min-height: 0; font-size: .85rem; }
+    .gitlog .cmdline { padding: 0 16px 10px; font-size: .8rem; }
+    .commit { padding-left: 42px; }
+    .commit::before { left: 19px; }
+    .commit .dot { left: 13px; }
+    .commit summary { padding-right: 34px; font-size: .86rem; }
+    .commit .more { position: absolute; right: 14px; top: 9px; }
+    .commit .body { padding-right: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .caret, .typed-caret, .commit .dot::after { animation: none !important; }
+    #net { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="me" href="#"><b>~/</b>miguelv26</a>
+    <nav aria-label="Secciones">
+      <a href="#pensumovil">PensuMovil</a>
+      <a href="#ciberseguridad" data-i18n="nav_sec">Ciberseguridad</a>
+      <a href="#experiencia" data-i18n="nav_exp">Experiencia</a>
+      <a href="#contacto" data-i18n="nav_contact">Hablemos</a>
+      <span class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero-wrap">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="hero">
+      <div>
+        <h1>Miguel Velandia</h1>
+        <p class="role" data-i18n="role">Ingeniería de Sistemas · Ciberseguridad</p>
+        <p class="lead" data-i18n="lead">Último año de Ingeniería de Sistemas y Computación en la Universidad de los Andes. Me apasiona la ciberseguridad y construyo herramientas que de verdad usan los estudiantes.</p>
+        <div class="links">
+          <a class="btn primary" href="cv/CV_Miguel_Velandia_ES.pdf" data-cv data-i18n="cv">Descargar CV</a>
+          <a class="btn" href="https://github.com/Miguelv26">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/miguel-angel-velandia-barreto/">LinkedIn</a>
+        </div>
+      </div>
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><span>miguel@uniandes: ~</span></div>
+        <pre id="term" aria-hidden="true"></pre>
+        <p class="sr" id="term-sr"></p>
+      </div>
+    </div>
+    </div>
+
+    <section id="recorrido">
+      <h2><span class="hash">#</span><span data-i18n="path_title" data-type>Mi recorrido</span></h2>
+      <p class="intro" data-i18n="path_intro">Mi trayectoria como historial de commits. Abre cualquier entrada para ver el detalle.</p>
+      <div class="gitlog" id="gitlog">
+        <div class="cmdline" aria-hidden="true"><span class="p">miguel@uniandes:~$</span> <span id="gitcmd"></span></div>
+        <ul class="commits" id="commits"></ul>
+      </div>
+    </section>
+
+    <section id="pensumovil">
+      <h2><span class="hash">#</span><span data-type>PensuMovil</span></h2>
+      <p class="intro" data-i18n-html="pm_intro"><strong>Tu pensum, para planearlo a tu manera.</strong> Una app web para que los estudiantes de Uniandes escojan su carrera, marquen las materias que ya vieron, organicen por semestres lo que les falta y compartan su plan con un enlace.</p>
+      <div class="feature">
+        <figure class="shot" data-reveal>
+          <a href="https://pensumovil.vercel.app">
+            <picture>
+              <source srcset="assets/pensumovil.webp" type="image/webp">
+              <img src="assets/pensumovil.jpg" width="1600" height="711" alt="Mapa por semestres del pensum de Ingeniería de Sistemas en PensuMovil, con materias aprobadas marcadas" loading="lazy">
+            </picture>
+            <span class="sweep" aria-hidden="true"></span>
+          </a>
+          <figcaption data-i18n="pm_caption">Mapa de Ingeniería de Sistemas con 86 de 134 créditos marcados.</figcaption>
+        </figure>
+        <div>
+          <div class="facts">
+            <div><b data-count="11">11</b><span data-i18n="f1">facultades</span></div>
+            <div><b data-count="43">43</b><span data-i18n="f2">carreras</span></div>
+            <div><b data-count="77">77</b><span data-i18n="f3">versiones de pensum</span></div>
+          </div>
+          <ul class="points" data-i18n-html="pm_list"></ul>
+          <ul class="chips stagger" data-reveal aria-label="Stack">
+            <li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Vitest</li><li>GitHub Actions</li><li>Vercel</li>
+          </ul>
+          <div class="links">
+            <a class="btn primary" href="https://pensumovil.vercel.app" data-i18n="pm_open">Abrir app</a>
+            <a class="btn" href="https://github.com/Miguelv26/pensumovil" data-i18n="pm_code">Ver código</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ciberseguridad">
+      <h2><span class="hash">#</span><span data-i18n="sec_title" data-type>Ciberseguridad</span></h2>
+      <p class="intro" data-i18n="sec_intro">Laboratorios del curso de Ciberseguridad (2026-2) sobre la red simulada de un hospital, con segmentos DMZ, interna y adicional, a la que entrábamos por VPN desde Kali Linux.</p>
+      <ul class="labs" id="labs" data-reveal></ul>
+
+      <div class="kit">
+        <div>
+          <h3 data-i18n="k1">Intereses</h3>
+          <p data-i18n="k1_t">Pentesting, CTFs, seguridad web (OWASP Top 10), redes, Linux y automatización con scripts.</p>
+        </div>
+        <div>
+          <h3 data-i18n="k2">Seguridad</h3>
+          <ul class="chips stagger" data-reveal>
+            <li>Kali Linux</li><li>Nmap</li><li>Wireshark</li><li>Burp Suite</li><li>OWASP ZAP</li><li>OpenVAS</li><li>pfSense</li><li>Wazuh</li><li>Bash</li><li>PowerShell</li><li>Python</li>
+          </ul>
+          <p>ISO/IEC 27001, ISO/IEC 27005, NIST CSF</p>
+        </div>
+        <div>
+          <h3 data-i18n="k3">Desarrollo</h3>
+          <ul class="chips stagger" data-reveal>
+            <li>TypeScript</li><li>React</li><li>Next.js</li><li>Java</li><li>Kotlin</li><li>Docker</li><li>Git</li><li>SQL</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <h2><span class="hash">#</span><span data-i18n="exp_title" data-type>Experiencia</span></h2>
+      <div class="job">
+        <div class="when" data-i18n="job_when">ene 2026 – hoy</div>
+        <div>
+          <h3 data-i18n="job_title">Asistente de docencia en Infraestructura de Comunicaciones, Universidad de los Andes</h3>
+          <ul data-i18n-html="job_list"></ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">2023 – 2027</div>
+        <div>
+          <h3 data-i18n="edu_title">Ingeniería de Sistemas y Computación, Universidad de los Andes</h3>
+          <ul data-i18n-html="edu_list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="actividad">
+      <h2><span class="hash">#</span><span data-i18n="act_title" data-type>Actividad en GitHub</span></h2>
+      <div class="snake">
+        <img src="https://raw.githubusercontent.com/Miguelv26/Miguelv26/output/github-snake-dark.svg" alt="Serpiente recorriendo el gráfico de contribuciones de GitHub" loading="lazy">
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer id="contacto">
+  <div class="wrap">
+    <h2><span class="hash">#</span><span data-i18n="contact_title" data-type>Hablemos</span></h2>
+    <p data-i18n="contact_t">Abierto a prácticas y colaboraciones en ciberseguridad.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:angelvelandia207@gmail.com" data-i18n="write">Escríbeme</a>
+      <a class="btn" href="https://www.linkedin.com/in/miguel-angel-velandia-barreto/">LinkedIn</a>
+      <a class="btn" href="https://github.com/Miguelv26">GitHub</a>
+      <a class="btn" href="cv/CV_Miguel_Velandia_ES.pdf" data-cv data-i18n="cv">Descargar CV</a>
+    </div>
+    <small>miguel@uniandes:~$ exit</small>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const TERM = {
+    es: [
+      ["cmd", "whoami"],
+      ["out", "Miguel Velandia — último año de Ingeniería de Sistemas en la Universidad de los Andes"],
+      ["cmd", "cat intereses.txt"],
+      ["out", "🔐 Ciberseguridad: pentesting, CTFs, seguridad web (OWASP Top 10) y redes\n🐧 Linux y automatización con scripts\n🛠️ Construir herramientas que de verdad usan los estudiantes"],
+      ["cmd", "cat proyecto_actual.txt"],
+      ["link", "🗺️ PensuMovil → ", "pensumovil.vercel.app", "https://pensumovil.vercel.app"],
+    ],
+    en: [
+      ["cmd", "whoami"],
+      ["out", "Miguel Velandia — final-year Systems Engineering student at Universidad de los Andes"],
+      ["cmd", "cat interests.txt"],
+      ["out", "🔐 Cybersecurity: pentesting, CTFs, web security (OWASP Top 10) and networking\n🐧 Linux and scripting automation\n🛠️ Building tools that students actually use"],
+      ["cmd", "cat current_project.txt"],
+      ["link", "🗺️ PensuMovil → ", "pensumovil.vercel.app", "https://pensumovil.vercel.app"],
+    ],
+  };
+
+  // Recorrido como git log (más reciente primero)
+  const LOG = [
+    { area: "edu", state: "next", date: { es: "jun 2027", en: "Jun 2027" }, type: "release", refs: "tag: v1.0",
+      msg: { es: "grado como Ingeniero de Sistemas y Computación", en: "graduate as a Systems and Computing Engineer" },
+      meta: { es: "Universidad de los Andes. Próximo.", en: "Universidad de los Andes. Upcoming." },
+      body: { es: "Grado previsto para junio de 2027.", en: "Expected graduation in June 2027." } },
+    { area: "dev", state: "now", date: { es: "2027-1", en: "2027-1" }, type: "feat(dev)", refs: "HEAD -> main",
+      msg: { es: "proyecto de grado en Python y Django", en: "capstone project in Python and Django" },
+      meta: { es: "ISIS-3007 Proyecto de Grado. En curso.", en: "ISIS-3007 Capstone Project. In progress." },
+      body: { es: "Sistema para cargar, modelar y validar datos de compras y contabilidad desde archivos Excel, con el ORM de Django y consultas de validación.", en: "A system to load, model and validate purchasing and accounting data from Excel files, using the Django ORM and validation queries." } },
+    { area: "sec", state: "done", date: { es: "2026-2", en: "2026-2" }, type: "feat(sec)",
+      msg: { es: "Ciberseguridad, Computación Forense y Computación Cuántica y Criptografía", en: "Cybersecurity, Computer Forensics, and Quantum Computing and Cryptography" },
+      meta: { es: "Universidad de los Andes, ago – dic 2026.", en: "Universidad de los Andes, Aug – Dec 2026." },
+      body: { es: "Ocho laboratorios sobre la red simulada de un hospital (riesgos, criptografía, hardening, VPN y VLANs, firewall con Wazuh, phishing). En Forense: live response en Linux, integridad de evidencia y un paper en grupo sobre PLN aplicado al análisis forense de correos y chats.", en: "Eight labs on a simulated hospital network (risk, cryptography, hardening, VPN and VLANs, firewall with Wazuh, phishing). In Forensics: Linux live response, evidence integrity and a group paper on NLP for forensic analysis of emails and chats." } },
+    { area: "dev", state: "done", date: { es: "may 2026", en: "May 2026" }, type: "feat(dev)",
+      msg: { es: "lanza PensuMovil", en: "launch PensuMovil" },
+      meta: { es: "Proyecto personal, en línea en pensumovil.vercel.app.", en: "Personal project, live at pensumovil.vercel.app." },
+      body: { es: "App web para planear la carrera: 11 facultades, 43 carreras y 77 versiones de pensum, con pruebas y automatizaciones en GitHub Actions.", en: "Web app for planning your degree: 11 schools, 43 programs and 77 curriculum versions, with tests and GitHub Actions automation." } },
+    { area: "net", state: "now", date: { es: "ene 2026", en: "Jan 2026" }, type: "feat(net)",
+      msg: { es: "asistente de docencia en Infraestructura de Comunicaciones", en: "teaching assistant for Communications Infrastructure" },
+      meta: { es: "Universidad de los Andes, ene 2026 – hoy.", en: "Universidad de los Andes, Jan 2026 – present." },
+      body: { es: "Acompaño a más de 70 estudiantes en laboratorios y tutorías y resuelvo incidentes de red (LAN, Wi-Fi, Ethernet) durante las prácticas.", en: "I support 70+ students in labs and tutoring and resolve network incidents (LAN, Wi-Fi, Ethernet) during lab sessions." } },
+    { area: "edu", state: "done", date: { es: "ene 2023", en: "Jan 2023" }, type: "feat(edu)",
+      msg: { es: "entra a Ingeniería de Sistemas y Computación en Uniandes", en: "start Systems and Computing Engineering at Uniandes" },
+      meta: { es: "Universidad de los Andes, ene 2023 – jun 2027.", en: "Universidad de los Andes, Jan 2023 – Jun 2027." },
+      body: { es: "Pregrado con énfasis en administración de redes y ciberseguridad.", en: "Undergraduate degree with a focus on network administration and cybersecurity." } },
+    { area: "edu", state: "done", date: { es: "dic 2022", en: "Dec 2022" }, type: "feat(edu)",
+      msg: { es: "Beca Talentos Excepcionales", en: "Exceptional Talents Scholarship" },
+      meta: { es: "Fundación Alquería Cavelier.", en: "Fundación Alquería Cavelier." },
+      body: { es: "Beca de mérito por desempeño académico y resultados en las pruebas Saber 11. Financia el pregrado completo e incluye mentoría.", en: "Merit scholarship for academic performance and Saber 11 results. Funds the full undergraduate degree and includes mentorship." } },
+    { area: "dev", state: "done", date: { es: "2021", en: "2021" }, type: "feat(dev)",
+      msg: { es: "Misión TIC 2022", en: "Misión TIC 2022" },
+      meta: { es: "Ministerio TIC de Colombia.", en: "Colombian Ministry of ICT." },
+      body: { es: "Programa nacional de formación en programación y desarrollo de software.", en: "National training program in programming and software development." } },
+    { area: "edu", state: "done", date: { es: "2021", en: "2021" }, type: "init",
+      msg: { es: "técnico en sistemas en el SENA", en: "technical degree in computer systems at SENA" },
+      meta: { es: "Servicio Nacional de Aprendizaje (SENA), ene 2021 – dic 2022.", en: "National Learning Service (SENA), Jan 2021 – Dec 2022." },
+      body: { es: "Mi primera formación técnica en sistemas, antes de entrar a la universidad.", en: "My first technical training in computer systems, before university." } },
+  ];
+
+  const LABS = [
+    { n: "lab_01", h: { es: "Análisis de riesgos para un SGSI", en: "ISMS risk assessment" },
+      p: { es: "Reconocimiento con Nmap y escaneo de vulnerabilidades con OpenVAS/Greenbone en los tres segmentos, y análisis de riesgos según ISO/IEC 27001 y 27005.", en: "Reconnaissance with Nmap and vulnerability scanning with OpenVAS/Greenbone across the three segments, plus a risk assessment based on ISO/IEC 27001 and 27005." } },
+    { n: "lab_03", h: { es: "Cifrado asimétrico", en: "Asymmetric encryption" },
+      p: { es: "En pareja: intercambio de claves Diffie-Hellman y cifrado RSA entre dos hosts de la red.", en: "In pairs: Diffie-Hellman key exchange and RSA encryption between two hosts on the network." } },
+    { n: "lab_05", h: { es: "Desarrollo seguro", en: "Secure development" },
+      p: { es: "Análisis y hardening de un servidor web Alpine Linux en la DMZ, corrección de vulnerabilidades y migración del servicio a HTTPS.", en: "Analysis and hardening of an Alpine Linux web server in the DMZ, remediation of vulnerabilities and migration of the service to HTTPS." } },
+    { n: "lab_06", h: { es: "Seguridad en redes", en: "Network security" },
+      p: { es: "Reconocimiento de un segmento oculto, VPN en pfSense y división del segmento en dos VLANs.", en: "Reconnaissance of a hidden segment, a VPN on pfSense and splitting the segment into two VLANs." } },
+    { n: "lab_07", h: { es: "Seguridad perimetral", en: "Perimeter security" },
+      p: { es: "Reconstrucción de las reglas del firewall en pfSense e instalación de agentes Wazuh en los servidores FTP y HTTP.", en: "Rebuilt the pfSense firewall rules and installed Wazuh agents on the FTP and HTTP servers." } },
+    { n: "lab_08", h: { es: "Phishing y Evil Twin", en: "Phishing and Evil Twin" },
+      p: { es: "En grupo, una campaña ficticia de concientización con correo de phishing y punto de acceso falso.", en: "As a group, a mock awareness campaign with a phishing email and a rogue access point." } },
+  ];
+
+  const T = {
+    es: {
+      nav_sec: "Ciberseguridad", nav_exp: "Experiencia", nav_contact: "Hablemos",
+      role: "Ingeniería de Sistemas · Ciberseguridad",
+      lead: "Último año de Ingeniería de Sistemas y Computación en la Universidad de los Andes. Me apasiona la ciberseguridad y construyo herramientas que de verdad usan los estudiantes.",
+      cv: "Descargar CV", path_title: "Mi recorrido", path_intro: "Mi trayectoria como historial de commits. Abre cualquier entrada para ver el detalle.",
+      lg_sec: "Ciberseguridad", lg_net: "Redes", lg_dev: "Desarrollo", lg_edu: "Formación",
+      hint: "Toca una tarjeta para ver el detalle.",
+      pm_intro: "<strong>Tu pensum, para planearlo a tu manera.</strong> Una app web para que los estudiantes de Uniandes escojan su carrera, marquen las materias que ya vieron, organicen por semestres lo que les falta y compartan su plan con un enlace.",
+      pm_caption: "Mapa de Ingeniería de Sistemas con 86 de 134 créditos marcados.",
+      f1: "facultades", f2: "carreras", f3: "versiones de pensum",
+      pm_list: "<li>Mapa por semestres con arrastrar y soltar, prerrequisitos, equivalencias y deshacer/rehacer (<code>Ctrl+Z</code> / <code>Ctrl+Y</code>).</li><li>Progreso: créditos, requisitos de grado, avance por área e historial.</li><li>Reglas de transición del DISC y homologaciones entre el pensum antiguo y el nuevo de Sistemas.</li><li>Exporta a PDF, comparte por enlace, tema claro/oscuro y tutorial guiado.</li><li>Una GitHub Action actualiza las electivas desde la página oficial, y los estudiantes proponen correcciones con un issue que termina en pull request.</li>",
+      pm_open: "Abrir app", pm_code: "Ver código",
+      sec_title: "Ciberseguridad",
+      sec_intro: "Laboratorios del curso de Ciberseguridad (2026-2) sobre la red simulada de un hospital, con segmentos DMZ, interna y adicional, a la que entrábamos por VPN desde Kali Linux.",
+      k1: "Intereses", k1_t: "Pentesting, CTFs, seguridad web (OWASP Top 10), redes, Linux y automatización con scripts.",
+      k2: "Seguridad", k3: "Desarrollo",
+      exp_title: "Experiencia", job_when: "ene 2026 – hoy",
+      job_title: "Asistente de docencia en Infraestructura de Comunicaciones, Universidad de los Andes",
+      job_list: "<li>Acompaño a más de 70 estudiantes en laboratorios y tutorías, con un enfoque colaborativo para resolver problemas.</li><li>Diagnostico y resuelvo incidentes de red (LAN, Wi-Fi, Ethernet) durante las sesiones de laboratorio para que las prácticas no se detengan.</li>",
+      edu_title: "Ingeniería de Sistemas y Computación, Universidad de los Andes",
+      edu_list: "<li>Grado previsto en junio de 2027. Becario de Talentos Excepcionales, Fundación Alquería Cavelier.</li><li>Cursos relevantes: Ciberseguridad, Computación Cuántica y Criptografía, Computación Forense.</li>",
+      act_title: "Actividad en GitHub",
+      contact_title: "Hablemos", contact_t: "Abierto a prácticas y colaboraciones en ciberseguridad.", write: "Escríbeme",
+      cvfile: "cv/CV_Miguel_Velandia_ES.pdf",
+      state: { done: "Completado", now: "En curso", next: "Próximo" },
+    },
+    en: {
+      nav_sec: "Cybersecurity", nav_exp: "Experience", nav_contact: "Let's talk",
+      role: "Systems Engineering · Cybersecurity",
+      lead: "Final-year Systems and Computing Engineering student at Universidad de los Andes. I'm passionate about cybersecurity and I build tools that students actually use.",
+      cv: "Download CV", path_title: "My path", path_intro: "My path as a commit history. Open any entry to see the details.",
+      lg_sec: "Cybersecurity", lg_net: "Networking", lg_dev: "Development", lg_edu: "Education",
+      hint: "Tap a card to see the details.",
+      pm_intro: "<strong>Your curriculum, planned your way.</strong> A web app for Uniandes students to pick their degree, mark the courses they've passed, arrange what's left by semester and share the plan with a link.",
+      pm_caption: "Systems Engineering map with 86 of 134 credits marked.",
+      f1: "schools", f2: "degree programs", f3: "curriculum versions",
+      pm_list: "<li>Semester map with drag and drop, prerequisites, equivalences and undo/redo (<code>Ctrl+Z</code> / <code>Ctrl+Y</code>).</li><li>Progress: credits, graduation requirements, progress by area and history.</li><li>DISC transition rules and equivalences between the old and new Systems Engineering curricula.</li><li>PDF export, shareable links, light/dark theme and a guided tour.</li><li>A GitHub Action updates the electives from the official page, and students propose corrections through an issue that ends in a pull request.</li>",
+      pm_open: "Open app", pm_code: "View code",
+      sec_title: "Cybersecurity",
+      sec_intro: "Labs from the Cybersecurity course (2026-2) on a simulated hospital network with DMZ, internal and auxiliary segments, reached over VPN from Kali Linux.",
+      k1: "Interests", k1_t: "Pentesting, CTFs, web security (OWASP Top 10), networking, Linux and scripting automation.",
+      k2: "Security", k3: "Development",
+      exp_title: "Experience", job_when: "Jan 2026 – present",
+      job_title: "Teaching Assistant, Communications Infrastructure, Universidad de los Andes",
+      job_list: "<li>Support 70+ students in labs and tutoring sessions, with a collaborative approach to problem-solving.</li><li>Diagnose and resolve network incidents (LAN, Wi-Fi, Ethernet) during lab sessions so the work keeps going.</li>",
+      edu_title: "B.S. in Systems and Computing Engineering, Universidad de los Andes",
+      edu_list: "<li>Expected graduation June 2027. Exceptional Talents scholar, Fundación Alquería Cavelier.</li><li>Relevant coursework: Cybersecurity, Quantum Computing and Cryptography, Computer Forensics.</li>",
+      act_title: "GitHub activity",
+      contact_title: "Let's talk", contact_t: "Open to internships and collaborations in cybersecurity.", write: "Email me",
+      cvfile: "cv/CV_Miguel_Velandia_EN.pdf",
+      state: { done: "Completed", now: "In progress", next: "Upcoming" },
+    },
+  };
+
+  let lang = "es";
+  try { lang = localStorage.getItem("lang") || (navigator.language || "es").slice(0, 2); } catch (e) {}
+  if (!T[lang]) lang = "en";
+  let openId = null;
+  let typing = null; // id de la animación en curso
+  let typedOnce = false;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const PROMPT = '<span class="p">miguel@uniandes:~$</span> ';
+  const CARET = '<span class="caret"></span>';
+
+  function lineHTML([k, a, b, href]) {
+    if (k === "cmd") return PROMPT + '<span class="c">' + esc(a) + "</span>";
+    if (k === "link") return '<span class="o">' + esc(a) + '<a href="' + href + '" tabindex="-1">' + esc(b) + "</a></span>";
+    return '<span class="o">' + esc(a) + "</span>";
+  }
+  const full = (lines) => lines.map(lineHTML).join("\n") + "\n\n" + PROMPT + CARET;
+
+  function renderTerm() {
+    const lines = TERM[lang];
+    $("term-sr").textContent = lines.map((l) => (l[0] === "cmd" ? "$ " : "") + l.slice(1, 3).join("")).join(" ");
+    const pre = $("term");
+    if (typing) { clearTimeout(typing); typing = null; }
+    if (typedOnce || reduce) { pre.innerHTML = full(lines); typedOnce = true; return; }
+    typedOnce = true;
+    // Única animación de la página: los comandos se escriben y las salidas aparecen completas.
+    let i = 0;
+    const step = () => {
+      if (i >= lines.length) { pre.innerHTML = full(lines); typing = null; return; }
+      const before = lines.slice(0, i).map(lineHTML).join("\n");
+      const [k, a] = lines[i];
+      if (k !== "cmd") { i++; pre.innerHTML = lines.slice(0, i).map(lineHTML).join("\n") + "\n" + CARET; typing = setTimeout(step, 300); return; }
+      let n = 0;
+      const tick = () => {
+        pre.innerHTML = (before ? before + "\n" : "") + PROMPT + '<span class="c">' + esc(a.slice(0, n)) + "</span>" + CARET;
+        if (n++ < a.length) typing = setTimeout(tick, 48); else { i++; typing = setTimeout(step, 240); }
+      };
+      tick();
+    };
+    pre.innerHTML = PROMPT + CARET;
+    typing = setTimeout(step, 450);
+  }
+
+  function renderLog() {
+    const openSet = new Set([...document.querySelectorAll("#commits details[open]")].map((d) => d.dataset.i));
+    $("commits").innerHTML = LOG.map((c, i) => `
+      <li><details class="commit ${c.area}" data-state="${c.state}" data-i="${i}" style="--i:${i}" ${openSet.has(String(i)) ? "open" : ""}>
+        <summary><span class="dot" aria-hidden="true"></span>
+          <span class="date">${esc(c.date[lang])}</span>
+          ${c.refs ? `<span class="refs">(${c.refs.startsWith("HEAD") ? '<b>HEAD</b> -&gt; main' : esc(c.refs)})</span>` : ""}
+          <span class="type">${esc(c.type)}:</span>
+          <span class="msg">${esc(c.msg[lang])}</span>
+          <span class="more" aria-hidden="true">›</span>
+        </summary>
+        <div class="body"><p class="meta">${esc(c.meta[lang])}</p><p>${esc(c.body[lang])}</p></div>
+      </details></li>`).join("");
+    // la línea del grafo y el punto se dibujan en el <details>
+    $("commits").querySelectorAll("li").forEach((li) => { li.style.listStyle = "none"; });
+  }
+
+  function renderLabs() {
+    $("labs").innerHTML = LABS.map((l, i) =>
+      `<li style="--i:${i}"><span class="n">${l.n}</span><div><h3>${esc(l.h[lang])}</h3><p>${esc(l.p[lang])}</p></div></li>`).join("");
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { const v = T[lang][el.dataset.i18n]; if (v) el.textContent = v; });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { const v = T[lang][el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
+    document.querySelectorAll("[data-cv]").forEach((a) => a.setAttribute("href", T[lang].cvfile));
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    renderTerm(); renderLog(); renderLabs(); finishTyping();
+  }
+
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch (e) {}
+    applyLang();
+  }));
+
+
+  // ---------- Animaciones ----------
+  if (!reduce && "IntersectionObserver" in window) document.documentElement.classList.add("anim");
+
+  // Títulos que se escriben al entrar en pantalla
+  const typeTok = new WeakMap();
+  function typeHeading(el) {
+    const text = el.textContent; const tok = {}; typeTok.set(el, tok);
+    el.textContent = ""; const caret = document.createElement("span"); caret.className = "typed-caret";
+    el.after(caret);
+    let n = 0;
+    const tick = () => {
+      if (typeTok.get(el) !== tok) { caret.remove(); return; }
+      el.textContent = text.slice(0, n);
+      if (n++ < text.length) setTimeout(tick, 55); else setTimeout(() => caret.remove(), 900);
+    };
+    tick();
+  }
+  function finishTyping() {
+    // al cambiar de idioma, cualquier título a medio escribir queda completo
+    document.querySelectorAll("[data-type]").forEach((el) => typeTok.set(el, null));
+    document.querySelectorAll(".typed-caret").forEach((c) => c.remove());
+    document.querySelectorAll("[data-type]").forEach((el) => {
+      if (!el.dataset.i18n && !el.textContent) el.textContent = el.dataset.text || "";
+    });
+  }
+  document.querySelectorAll("[data-type]").forEach((el) => { if (!el.dataset.i18n) el.dataset.text = el.textContent; });
+
+  // Contadores
+  function countUp(el) {
+    const end = +el.dataset.count, t0 = performance.now(), dur = 1100;
+    const f = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+    el.textContent = "0"; requestAnimationFrame(f);
+  }
+
+  // git log: escribe el comando y luego imprime los commits
+  function runGitLog() {
+    const cmd = "git log --graph --oneline", out = $("gitcmd"); let n = 0;
+    const tick = () => { out.textContent = cmd.slice(0, n); if (n++ < cmd.length) setTimeout(tick, 40); else $("gitlog").classList.add("run"); };
+    tick();
+  }
+
+  function stagger(el) { el.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--i", i)); }
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    $("gitcmd").textContent = "git log --graph --oneline";
+  } else {
+    document.querySelectorAll(".chips.stagger").forEach(stagger);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target; io.unobserve(el);
+        if (el.id === "gitlog") runGitLog();
+        else if (el.hasAttribute("data-type")) typeHeading(el);
+        else if (el.dataset.count) countUp(el);
+        else el.classList.add("run");
+      });
+    }, { threshold: 0.25 });
+    io.observe($("gitlog"));
+    document.querySelectorAll("[data-type], [data-count], [data-reveal]").forEach((el) => io.observe(el));
+  }
+
+  // Fondo de la portada: una red con paquetes viajando entre nodos
+  (function network() {
+    const cv = $("net"); if (!cv || reduce) return;
+    const ctx = cv.getContext("2d");
+    let W = 0, H = 0, nodes = [], edges = [], packets = [], running = true, raf = 0;
+    const N = window.innerWidth < 700 ? 18 : 34;
+    function resize() {
+      const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      nodes = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12 }));
+      buildEdges();
+    }
+    function buildEdges() {
+      edges = [];
+      nodes.forEach((a, i) => {
+        const near = nodes.map((b, j) => [j, (a.x - b.x) ** 2 + (a.y - b.y) ** 2]).filter(([j]) => j !== i).sort((p, q) => p[1] - q[1]).slice(0, 2);
+        near.forEach(([j]) => { if (!edges.some(([p, q]) => (p === j && q === i))) edges.push([i, j]); });
+      });
+    }
+    function spawn() {
+      if (!edges.length) return;
+      const e = edges[(Math.random() * edges.length) | 0];
+      packets.push({ e, t: 0, s: .006 + Math.random() * .008, rev: Math.random() < .5 });
+    }
+    let last = 0, rebuild = 0;
+    function frame(ts) {
+      if (!running) return;
+      if (ts - last > 380) { spawn(); last = ts; }
+      if (++rebuild % 240 === 0) buildEdges();
+      ctx.clearRect(0, 0, W, H);
+      nodes.forEach((n) => { n.x += n.vx; n.y += n.vy; if (n.x < 0 || n.x > W) n.vx *= -1; if (n.y < 0 || n.y > H) n.vy *= -1; });
+      ctx.lineWidth = 1; ctx.strokeStyle = "rgba(72,82,96,.85)";
+      edges.forEach(([i, j]) => { ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke(); });
+      ctx.fillStyle = "rgba(139,148,158,.7)";
+      nodes.forEach((n) => { ctx.beginPath(); ctx.arc(n.x, n.y, 2, 0, 7); ctx.fill(); });
+      packets = packets.filter((p) => p.t <= 1);
+      packets.forEach((p) => {
+        p.t += p.s;
+        const [i, j] = p.rev ? [p.e[1], p.e[0]] : p.e, a = nodes[i], b = nodes[j];
+        const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
+        ctx.shadowColor = "#00FF9C"; ctx.shadowBlur = 10; ctx.fillStyle = "#00FF9C";
+        ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+      });
+      raf = requestAnimationFrame(frame);
+    }
+    const start = () => { if (!running) { running = true; raf = requestAnimationFrame(frame); } };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
+    resize(); raf = requestAnimationFrame(frame);
+    let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 200); });
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(cv);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  })();
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
